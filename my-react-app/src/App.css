@@ -1,0 +1,579 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════
+   BONDBLOOM NEO BRUTALIST — YELLOW + BLACK
+   Bold borders, hard shadows, raw aesthetic
+   Only yellow, black, white
+   ═══════════════════════════════════════════ */
+
+:root {
+  --nb-bg: #ffffff;
+  --nb-panel: #ffffff;
+  --nb-panel-alt: #fafafa;
+  --nb-border: #000000;
+  --nb-yellow: #FFD166;
+  --nb-yellow-light: #ffe49a;
+  --nb-yellow-dark: #e6b84d;
+  --nb-black: #000000;
+  --nb-text: #000000;
+  --nb-text-mid: #333333;
+  --nb-text-light: #666666;
+  --nb-success: #FFD166;
+  --nb-danger: #000000;
+  --nb-shadow: 6px 6px 0px #000000;
+  --nb-shadow-sm: 4px 4px 0px #000000;
+  --nb-shadow-xs: 2px 2px 0px #000000;
+  --font-heading: 'Bebas Neue', sans-serif;
+  --font-body: 'Roboto Mono', monospace;
+
+  /* aliases so old inline styles still work */
+  --y2k-pink: #000000;
+  --y2k-pink-light: #333333;
+  --y2k-teal: #FFD166;
+  --y2k-teal-dark: #e6b84d;
+  --y2k-blue: #000000;
+  --y2k-orange: #FFD166;
+  --y2k-border: #000000;
+  --y2k-panel: #ffffff;
+  --y2k-panel-light: #fafafa;
+  --y2k-text-dark: #000000;
+  --y2k-success: #FFD166;
+  --y2k-danger: #000000;
+  --y2k-shadow-sm: 4px 4px 0px #000000;
+  --y2k-inset: inset 2px 2px 0px rgba(0,0,0,0.06);
+  --y2k-outset: 3px 3px 0px #000000;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--nb-bg);
+  color: var(--nb-text);
+  font-size: 18px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Neo Brutalist Card/Window ───────────── */
+.y2k-window {
+  border: 4px solid #000;
+  box-shadow: var(--nb-shadow);
+  background: #fff;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.y2k-window:hover {
+  box-shadow: var(--nb-shadow-sm);
+  transform: translate(2px, 2px);
+}
+
+.y2k-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 4px solid #000;
+}
+
+.y2k-titlebar-blue { background: var(--nb-yellow); }
+.y2k-titlebar-pink { background: var(--nb-yellow); }
+.y2k-titlebar-teal { background: var(--nb-yellow); }
+.y2k-titlebar-orange { background: var(--nb-yellow); }
+
+.y2k-titlebar-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.y2k-controls { display: flex; gap: 6px; }
+
+.y2k-ctrl {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #000;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+}
+
+/* Minimize button: horizontal line */
+.y2k-ctrl:first-child::after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 2px;
+  background: #000;
+}
+
+/* Maximize button: square outline */
+.y2k-ctrl:nth-child(2)::after {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #000;
+}
+
+/* Close button: X drawn with two crossing lines */
+.y2k-ctrl-close {
+  background: #000;
+}
+.y2k-ctrl-close::before,
+.y2k-ctrl-close::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 2px;
+  background: #fff;
+}
+.y2k-ctrl-close::before { transform: rotate(45deg); }
+.y2k-ctrl-close::after { transform: rotate(-45deg); }
+
+.y2k-window-body { padding: 24px; }
+
+/* ── Neo Brutalist Buttons ───────────────── */
+.y2k-btn {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 14px 28px;
+  background: var(--nb-yellow);
+  color: #000;
+  border: 4px solid #000;
+  box-shadow: var(--nb-shadow-sm);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+}
+
+.y2k-btn:hover {
+  box-shadow: var(--nb-shadow-xs);
+  transform: translate(2px, 2px);
+}
+.y2k-btn:active {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+.y2k-btn-pink { background: #000; color: var(--nb-yellow); }
+.y2k-btn-pink:hover { background: #222; }
+.y2k-btn-teal { background: var(--nb-yellow); color: #000; }
+.y2k-btn-teal:hover { background: var(--nb-yellow-light); }
+.y2k-btn-success { background: var(--nb-yellow); color: #000; }
+.y2k-btn-success:hover { background: var(--nb-yellow-light); }
+.y2k-btn-danger { background: #000; color: #fff; }
+.y2k-btn-sm { font-size: 0.9rem; padding: 10px 18px; }
+
+/* ── Neo Brutalist Input ─────────────────── */
+.y2k-input {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  background: #fff;
+  color: #000;
+  border: 4px solid #000;
+  padding: 14px 18px;
+  outline: none;
+  width: 100%;
+  transition: box-shadow 0.2s;
+}
+
+.y2k-input::placeholder { color: #999; }
+.y2k-input:focus {
+  box-shadow: var(--nb-shadow-sm);
+}
+
+/* ── Neo Brutalist Progress Bar ──────────── */
+.y2k-progress {
+  background: #fafafa;
+  border: 3px solid #000;
+  height: 28px;
+  overflow: hidden;
+}
+
+.y2k-progress-fill {
+  height: 100%;
+  background: var(--nb-yellow);
+  transition: width 0.5s ease;
+}
+
+.y2k-progress-fill-teal { background: var(--nb-yellow); }
+.y2k-progress-fill-green { background: var(--nb-yellow); }
+.y2k-progress-fill-orange { background: var(--nb-yellow-dark); }
+
+/* ── Neo Brutalist Header/Nav ────────────── */
+.y2k-header {
+  background: #000;
+  border-bottom: 4px solid #000;
+}
+
+.y2k-nav-btn {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 12px 16px;
+  color: #999;
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+}
+
+.y2k-nav-btn:hover { color: var(--nb-yellow); border-color: var(--nb-yellow); }
+
+.y2k-nav-btn-active {
+  color: #000;
+  background: var(--nb-yellow);
+  border-color: #000;
+  box-shadow: var(--nb-shadow-xs);
+  font-weight: 700;
+}
+
+/* ── Neo Brutalist Tab ───────────────────── */
+.y2k-tab {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 14px 24px;
+  background: #fff;
+  color: #666;
+  border: 4px solid #000;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+}
+
+.y2k-tab:hover { background: #fafafa; color: #000; }
+
+.y2k-tab-active {
+  background: var(--nb-yellow);
+  color: #000;
+  box-shadow: var(--nb-shadow-sm);
+  font-weight: 700;
+}
+
+/* ── Neo Brutalist Stat Card ─────────────── */
+.y2k-stat {
+  background: #fff;
+  border: 4px solid #000;
+  box-shadow: var(--nb-shadow);
+  padding: 20px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.y2k-stat:hover {
+  box-shadow: var(--nb-shadow-sm);
+  transform: translate(2px, 2px);
+}
+
+.y2k-stat-value {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  color: #000;
+  letter-spacing: 2px;
+}
+
+.y2k-stat-label {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+
+/* ── Neo Brutalist Badge ─────────────────── */
+.y2k-badge {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  background: var(--nb-yellow);
+  color: #000;
+  border: 3px solid #000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.y2k-badge-teal { background: var(--nb-yellow-light); color: #000; }
+
+/* ── Neo Brutalist Toast ─────────────────── */
+.nb-toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.nb-toast {
+  background: var(--nb-yellow);
+  border: 4px solid #000;
+  box-shadow: var(--nb-shadow);
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  animation: nb-toast-in 0.3s ease-out;
+  font-size: 1rem;
+}
+
+.nb-toast-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.nb-toast-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.nb-toast-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #000;
+  margin-bottom: 4px;
+}
+
+.nb-toast-message {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: #333;
+}
+
+.nb-toast-close {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 3px solid #000;
+  background: #000;
+  color: var(--nb-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.15s;
+}
+
+.nb-toast-close:hover {
+  background: #333;
+}
+
+@keyframes nb-toast-in {
+  from { transform: translateX(120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ── Scrollbar ───────────────────────────── */
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: #fafafa; border-left: 3px solid #000; }
+::-webkit-scrollbar-thumb { background: var(--nb-yellow); border: 2px solid #000; }
+::-webkit-scrollbar-thumb:hover { background: var(--nb-yellow-dark); }
+
+/* ── Animations ──────────────────────────── */
+@keyframes nb-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes nb-float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+@keyframes nb-slide-in { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes nb-grow { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.animate-y2k-pulse { animation: nb-pulse 2s ease-in-out infinite; }
+.animate-y2k-float { animation: nb-float 3s ease-in-out infinite; }
+.animate-y2k-slide-in { animation: nb-slide-in 0.3s ease-out; }
+.animate-y2k-grow { animation: nb-grow 0.3s ease-out; }
+
+/* ── Typography ──────────────────────────── */
+.pixel-title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.pixel-title-lg {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.pixel-text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.retro-text {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+}
+
+.retro-text-sm {
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+/* ── Chat Room Styles ────────────────────── */
+.nb-chat-container {
+  display: flex;
+  height: calc(100vh - 80px);
+  border: 4px solid #000;
+  box-shadow: var(--nb-shadow);
+  background: #fff;
+  overflow: hidden;
+}
+
+.nb-room-list {
+  width: 280px;
+  min-width: 280px;
+  background: #000;
+  border-right: 4px solid #000;
+  overflow-y: auto;
+  color: #fff;
+}
+
+.nb-room-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  border-bottom: 2px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+.nb-room-item:hover { background: rgba(255,255,255,0.08); }
+
+.nb-room-item-active {
+  background: var(--nb-yellow) !important;
+  color: #000 !important;
+  font-weight: 700;
+}
+
+.nb-room-count {
+  margin-left: auto;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: rgba(255,255,255,0.15);
+  padding: 2px 10px;
+  border: 2px solid rgba(255,255,255,0.2);
+}
+
+.nb-room-item-active .nb-room-count {
+  background: #000;
+  color: var(--nb-yellow);
+  border-color: #000;
+}
+
+.nb-chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nb-chat-header {
+  padding: 16px 24px;
+  border-bottom: 4px solid #000;
+  background: var(--nb-yellow);
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #000;
+}
+
+.nb-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nb-chat-msg {
+  padding: 12px 16px;
+  border: 3px solid #000;
+  background: #fafafa;
+  max-width: 85%;
+  font-size: 1rem;
+}
+
+.nb-chat-msg-own {
+  align-self: flex-end;
+  background: var(--nb-yellow);
+}
+
+.nb-chat-input-bar {
+  display: flex;
+  gap: 0;
+  border-top: 4px solid #000;
+}
+
+.nb-chat-input-bar input {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  padding: 16px 20px;
+  border: none;
+  outline: none;
+  background: #fff;
+}
+
+.nb-chat-input-bar button {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 16px 28px;
+  background: var(--nb-yellow);
+  color: #000;
+  border: none;
+  border-left: 4px solid #000;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background 0.15s;
+}
+
+.nb-chat-input-bar button:hover { background: var(--nb-yellow-light); }
+
+/* ── Responsive ──────────────────────────── */
+@media (max-width: 768px) {
+  .nb-room-list { width: 60px; min-width: 60px; }
+  .nb-room-item span:not(:first-child) { display: none; }
+  .nb-room-count { display: none; }
+  .nb-room-item { justify-content: center; padding: 14px 8px; }
+}
